@@ -79,12 +79,9 @@ export class InputManager {
     let moveX = 0;
     let moveZ = 0;
 
-    // Keyboard movement (A/D or Left/Right for X, W/S or Up/Down for Z)
-    // Note: Camera is behind player looking toward +Z, so +X is to the left on screen!
-    // Wait: let's match screen-space left/right intuitively:
-    // Player faces +Z, camera is at -Z looking at +Z -> Screen Right is -X, Screen Left is +X!
-    if (this.keysDown.has('KeyA') || this.keysDown.has('ArrowLeft')) moveX += 1;
-    if (this.keysDown.has('KeyD') || this.keysDown.has('ArrowRight')) moveX -= 1;
+    // Screen-space movement: moveX (-1 = Left, +1 = Right), moveZ (+1 = Forward/Up, -1 = Back/Down)
+    if (this.keysDown.has('KeyA') || this.keysDown.has('ArrowLeft')) moveX -= 1;
+    if (this.keysDown.has('KeyD') || this.keysDown.has('ArrowRight')) moveX += 1;
     if (this.keysDown.has('KeyW') || this.keysDown.has('ArrowUp')) moveZ += 1;
     if (this.keysDown.has('KeyS') || this.keysDown.has('ArrowDown')) moveZ -= 1;
 
@@ -119,8 +116,8 @@ export class InputManager {
       const dUp = gp.buttons[12]?.pressed ? 1 : 0;
       const dDown = gp.buttons[13]?.pressed ? 1 : 0;
 
-      // Screen-space mapping: Left (+X), Right (-X), Up (+Z), Down (-Z)
-      moveX += -axX + (dLeft - dRight);
+      // Screen-space mapping: Left (-1), Right (+1), Up (+1), Down (-1)
+      moveX += axX + (dRight - dLeft);
       moveZ += -axY + (dUp - dDown);
 
       const isPressed = (idx) => {

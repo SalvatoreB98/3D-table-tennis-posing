@@ -273,8 +273,8 @@ export class MiniGame {
 
     this._savedCamPos = this.camera.position.clone();
     this._savedOrbitTarget = this.orbit.target.clone();
-    this.camera.position.set(-1.35, 1.85, -1.15);
-    this.orbit.target.set(0, 0.9, 1.8);
+    this.camera.position.set(-2.35, 2.55, -2.65);
+    this.orbit.target.set(0, 0.85, 1.65);
 
     const baseAnim = getTableTennisPresetAnimation('anim_top');
     if (baseAnim) {
@@ -711,10 +711,20 @@ export class MiniGame {
       return;
     }
 
-    // Footwork & Positioning
+    // Footwork & Positioning (camera-relative movement on XZ plane)
     if (this.state === 'SERVE_PLAYER' || this.state === 'SERVE_AI' || this.state === 'RALLY') {
-      const targetVx = inp.moveX * 2.4;
-      const targetVz = inp.moveZ * 1.5;
+      const camForward = new THREE.Vector3();
+      this.camera.getWorldDirection(camForward);
+      camForward.y = 0;
+      if (camForward.lengthSq() < 1e-5) camForward.set(0, 0, 1);
+      camForward.normalize();
+      const camRight = new THREE.Vector3().crossVectors(camForward, new THREE.Vector3(0, 1, 0)).normalize();
+
+      const worldMoveX = camRight.x * inp.moveX + camForward.x * inp.moveZ;
+      const worldMoveZ = camRight.z * inp.moveX + camForward.z * inp.moveZ;
+
+      const targetVx = worldMoveX * 2.4;
+      const targetVz = worldMoveZ * 1.6;
       this.playerVel.x = THREE.MathUtils.lerp(this.playerVel.x, targetVx, Math.min(1, dt * 14));
       this.playerVel.z = THREE.MathUtils.lerp(this.playerVel.z, targetVz, Math.min(1, dt * 14));
 
