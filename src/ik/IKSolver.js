@@ -169,11 +169,9 @@ export class IKSolver {
       );
       this._solveSmartFootOrientation(
         b.footL,
-        'footL',
-        this.targets.footL,
-        this.targets.poleKneeL,
-        this.restTargets.poleKneeL,
-        this.restTargets.footL
+        b.thighL,
+        b.shinL,
+        'footL'
       );
     }
 
@@ -187,11 +185,9 @@ export class IKSolver {
       );
       this._solveSmartFootOrientation(
         b.footR,
-        'footR',
-        this.targets.footR,
-        this.targets.poleKneeR,
-        this.restTargets.poleKneeR,
-        this.restTargets.footR
+        b.thighR,
+        b.shinR,
+        'footR'
       );
     }
 
@@ -378,26 +374,24 @@ export class IKSolver {
   }
 
   /**
-   * Smart foot orientation: automatically aligns the foot's horizontal (yaw) heading
-   * with the knee pole direction, plus any manual rotation on the foot handle.
+   * Smart foot orientation: aligns the foot's horizontal (yaw) heading with the
+   * thigh->knee direction in XZ (clamped to anatomical ankle limits), plus manual rotation.
    */
-  _solveSmartFootOrientation(footBone, restKey, footTarget, poleTarget, poleRest, footRest) {
+  _solveSmartFootOrientation(footBone, thighBone, shinBone, restKey) {
     const restWorldQuat = this.rig.restWorldQuaternions[restKey];
-    if (!restWorldQuat || !footBone.parent) return;
+    const footTarget = this.targets[restKey];
+    if (!restWorldQuat || !footBone.parent || !footTarget) return;
 
-    const dx = poleTarget.position.x - footTarget.position.x;
-    const dz = poleTarget.position.z - footTarget.position.z;
-    const rdx = poleRest ? poleRest.position.x - footRest.position.x : 0;
-    const rdz = poleRest ? poleRest.position.z - footRest.position.z : 1;
+    const thighPos = thighBone.getWorldPosition(_v1);
+    const shinPos = shinBone.getWorldPosition(_v2);
+    const dx = shinPos.x - thighPos.x;
+    const dz = shinPos.z - thighPos.z;
 
     let deltaYaw = 0;
-    if (dx * dx + dz * dz > 1e-4 && rdx * rdx + rdz * rdz > 1e-4) {
-      const currentYaw = Math.atan2(dx, dz);
-      const restYaw = Math.atan2(rdx, rdz);
-      deltaYaw = currentYaw - restYaw;
-      // Normalize to [-PI, PI]
-      while (deltaYaw > Math.PI) deltaYaw -= Math.PI * 2;
-      while (deltaYaw < -Math.PI) deltaYaw += Math.PI * 2;
+    if (dx * dx + dz * dz > 1e-4) {
+      deltaYaw = Math.atan2(dx, dz);
+      // Clamp to natural anatomical ankle range (~±43 deg) so foot never flips backwards
+      deltaYaw = THREE.MathUtils.clamp(deltaYaw, -0.75, 0.75);
     }
 
     const yawQuat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), deltaYaw);

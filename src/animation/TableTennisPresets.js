@@ -174,7 +174,7 @@ export function getTableTennisPresetAnimation(type) {
     pushPoseFrame(tracks, 4, {
       head: [0.30, 1.42, 1.02, 0, 0, 0],
       footL: readyBase.footL,
-      footR: [-0.36, 0.22, 0.20, 1.5, -0.82, 1.6],
+      footR: [-0.36, 0.22, 0.20, 0.18, -0.15, 0],
       poleKneeL: [0.32, 0.51, 0.60, 0, 0, 0],
       poleKneeR: [-0.48, 0.56, 0.28, 0, 0, 0],
       handL: [0.42, 0.94, 0.28, -1.44, 0.01, 0],
@@ -184,7 +184,7 @@ export function getTableTennisPresetAnimation(type) {
     pushPoseFrame(tracks, 10, {
       head: [0.13616, 1.26034, 1.01375, 0, 0, 0],
       footL: readyBase.footL,
-      footR: [-0.18512, 0.12916, 0.53736, 3.14159, -1.06519, 3.14159],
+      footR: [-0.18512, 0.12916, 0.53736, 0.05, -0.25, 0],
       poleKneeL: [0.52911, 0.54118, 0.68186, 0, 0, 0],
       poleKneeR: [-0.09494, 0.47402, 0.43109, 0, 0, 0],
       handL: [0.63944, 0.86254, 0.327, -1.26911, 0, 0],

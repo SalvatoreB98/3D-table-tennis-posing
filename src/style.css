@@ -797,17 +797,189 @@ body.minigame-mode #bottom-dock {
   justify-content: space-between;
   gap: 12px;
   pointer-events: auto;
+  flex-wrap: wrap;
 }
 
-.mg-stats {
+.mg-scoreboard {
   display: flex;
-  gap: 14px;
-  background: rgba(20, 22, 26, 0.82);
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 22, 26, 0.88);
   border: 1px solid var(--border);
-  padding: 7px 14px;
+  padding: 6px 14px;
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 12.5px;
   backdrop-filter: blur(8px);
+}
+
+.mg-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mg-pts {
+  font-size: 17px;
+  font-family: var(--font-mono);
+  color: #fff;
+  background: var(--bg-elevated);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.mg-vs {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mg-serve-meta {
+  font-size: 11px;
+  color: #fde047;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+.mg-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mg-gp-badge {
+  background: rgba(76, 195, 138, 0.2);
+  border: 1px solid var(--success);
+  color: var(--success);
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.mg-gp-badge.hidden,
+.gp-badge.hidden {
+  display: none;
+}
+
+.gp-badge {
+  background: rgba(167, 139, 250, 0.25);
+  border-color: #a78bfa;
+  color: #ddd6fe;
+}
+
+.mg-bottom-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mg-move-hint {
+  background: rgba(20, 22, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mg-serve-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(20, 22, 26, 0.88);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.mg-serve-meter.hidden {
+  display: none;
+}
+
+.mg-meter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fde047;
+}
+
+.mg-meter-track {
+  position: relative;
+  width: 240px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e05a5a 0%, #f5a623 28%, #4cc38a 40%, #4cc38a 60%, #f5a623 72%, #e05a5a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.mg-meter-sweet {
+  position: absolute;
+  left: 38%;
+  width: 24%;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mg-meter-cursor {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 6px;
+  margin-left: -3px;
+  left: 50%;
+  background: #ffffff;
+  border-radius: 3px;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.mg-stroke-btn.is-serve {
+  border-color: rgba(253, 224, 71, 0.45);
+}
+
+.mg-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 16, 20, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 50;
+}
+
+.mg-modal.hidden {
+  display: none;
+}
+
+.mg-modal-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 38px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.mg-modal-card h2 {
+  font-size: 20px;
+}
+
+.mg-modal-card p {
+  font-size: 28px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .mg-pill {
